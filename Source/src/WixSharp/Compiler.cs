@@ -1965,7 +1965,7 @@ namespace WixSharp
 
                     if (permission.ActualFeatures.Any())
                     {
-                        featureComponents.Map(wDir.ActualFeatures, compId);
+                        featureComponents.Map(permission.ActualFeatures, compId);
                     }
                     else
                     {

@@ -638,6 +638,65 @@ namespace WixSharp.Test
         }
 
         [Fact]
+        [Description("Issue #279")]
+        public void Should_Map_DirPermission_To_Its_Own_Feature_When_Dir_Has_None()
+        {
+            var multiUser = new Feature("MultiUser");
+
+            var project = new Project("MyProduct",
+                new Dir(@"%ProgramFiles%\MyCompany\MyProduct",
+                    new File(this.GetType().Assembly.Location),
+                    new DirPermission("Everyone", GenericPermission.All) { Feature = multiUser }));
+
+            Assert.Equal(new[] { multiUser.Id }, GetFeaturesOfDirPermission(project));
+        }
+
+        [Fact]
+        [Description("Issue #279")]
+        public void Should_Map_DirPermission_To_Its_Own_Feature_When_Dir_Has_Another_One()
+        {
+            var server = new Feature("Server");
+            var multiUser = new Feature("MultiUser");
+
+            var project = new Project("MyProduct",
+                new Dir(server, @"%ProgramFiles%\MyCompany\MyProduct",
+                    new File(this.GetType().Assembly.Location),
+                    new DirPermission("Everyone", GenericPermission.All) { Feature = multiUser }));
+
+            Assert.Equal(new[] { multiUser.Id }, GetFeaturesOfDirPermission(project));
+        }
+
+        [Fact]
+        [Description("Issue #279")]
+        public void Should_Map_DirPermission_To_Dir_Feature_When_It_Has_None()
+        {
+            var server = new Feature("Server");
+
+            var project = new Project("MyProduct",
+                new Dir(server, @"%ProgramFiles%\MyCompany\MyProduct",
+                    new File(this.GetType().Assembly.Location),
+                    new DirPermission("Everyone", GenericPermission.All)));
+
+            Assert.Equal(new[] { server.Id }, GetFeaturesOfDirPermission(project));
+        }
+
+        static string[] GetFeaturesOfDirPermission(Project project)
+        {
+            var doc = XDocument.Load(project.BuildWxs());
+
+            var componentId = doc.Descendants()
+                                 .Single(e => e.HasLocalName("PermissionEx"))
+                                 .Ancestors()
+                                 .First(e => e.HasLocalName("Component"))
+                                 .Attribute("Id").Value;
+
+            return doc.Descendants()
+                      .Where(e => e.HasLocalName("ComponentRef") && e.Attribute("Id").Value == componentId)
+                      .Select(e => e.Parent.Attribute("Id").Value)
+                      .ToArray();
+        }
+
+        [Fact]
         [Description("Issue #49")]
         public void Should_Fix_Issue_49()
         {
