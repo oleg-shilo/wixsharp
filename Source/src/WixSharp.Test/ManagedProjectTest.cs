@@ -135,6 +135,29 @@ namespace WixSharp.Test
         }
 
         [Fact]
+        public void ElevatedEvents_KeepDefaultDeferredProperties()
+        {
+            var project = new ManagedProject("MyProduct",
+                          new Dir(@"%ProgramFiles%\My Company\My Product",
+                              new File(this.GetType().Assembly.Location)));
+
+            project.DefaultDeferredProperties += ",MY_PROPERTY";
+            project.BeforeInstall += (e) => { };
+            project.AfterInstall += (e) => { };
+            project.BeforeInstallEventExecution = EventExecution.ExternalElevatedProcess;
+
+            var doc = XDocument.Load(project.BuildWxs());
+
+            var afterInstallData = doc.FindAll("CustomAction")
+                                      .Single(x => x.HasAttribute("Property", "WixSharp_AfterInstall_Action"))
+                                      .Attribute("Value").Value;
+
+            Assert.Contains("MY_PROPERTY=[MY_PROPERTY]", afterInstallData);
+            Assert.Contains("REMOVE=[REMOVE]", afterInstallData);
+            Assert.Contains("ManagedProjectElevatedEvents=[ManagedProjectElevatedEvents]", afterInstallData);
+        }
+
+        [Fact]
         public void Can_ScheduleLoadEvent_WithNativeUI()
         {
             void Test(System.Action<ManagedProject> build, System.Action<XDocument> test)

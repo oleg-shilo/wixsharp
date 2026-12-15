@@ -500,7 +500,7 @@ namespace WixSharp
                     }
 
                     this.AddProperty(new Property("ManagedProjectElevatedEvents", elevatedEvents.JoinBy("|")));
-                    this.DefaultDeferredProperties = ",ManagedProjectElevatedEvents";
+                    this.DefaultDeferredProperties += ",ManagedProjectElevatedEvents";
 
                     // to be picked by the session serialization
                     this.AddProperty(new Property("DefaultDeferredProperties", DefaultDeferredProperties));
