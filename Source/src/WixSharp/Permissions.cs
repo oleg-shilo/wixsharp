@@ -684,7 +684,7 @@ namespace WixSharp
             dirPermission.GenericWrite.Do(b => permissionElement.SetAttributeValue("GenericWrite", b.ToYesNo()));
             dirPermission.Notify.Do(b => permissionElement.SetAttributeValue("Notify", b.ToYesNo()));
             dirPermission.Read.Do(b => permissionElement.SetAttributeValue("Read", b.ToYesNo()));
-            dirPermission.Readattributes.Do(b => permissionElement.SetAttributeValue("Readattributes", b.ToYesNo()));
+            dirPermission.Readattributes.Do(b => permissionElement.SetAttributeValue("ReadAttributes", b.ToYesNo()));
             dirPermission.ReadExtendedAttributes.Do(b => permissionElement.SetAttributeValue("ReadExtendedAttributes", b.ToYesNo()));
             dirPermission.ReadPermission.Do(b => permissionElement.SetAttributeValue("ReadPermission", b.ToYesNo()));
             dirPermission.Synchronize.Do(b => permissionElement.SetAttributeValue("Synchronize", b.ToYesNo()));
@@ -721,7 +721,7 @@ namespace WixSharp
             filePermission.GenericWrite.Do(b => permissionElement.SetAttributeValue("GenericWrite", b.ToYesNo()));
             filePermission.Notify.Do(b => permissionElement.SetAttributeValue("Notify", b.ToYesNo()));
             filePermission.Read.Do(b => permissionElement.SetAttributeValue("Read", b.ToYesNo()));
-            filePermission.Readattributes.Do(b => permissionElement.SetAttributeValue("Readattributes", b.ToYesNo()));
+            filePermission.Readattributes.Do(b => permissionElement.SetAttributeValue("ReadAttributes", b.ToYesNo()));
             filePermission.ReadExtendedAttributes.Do(b => permissionElement.SetAttributeValue("ReadExtendedAttributes", b.ToYesNo()));
             filePermission.ReadPermission.Do(b => permissionElement.SetAttributeValue("ReadPermission", b.ToYesNo()));
             filePermission.Synchronize.Do(b => permissionElement.SetAttributeValue("Synchronize", b.ToYesNo()));
