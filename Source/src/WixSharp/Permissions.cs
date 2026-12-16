@@ -121,6 +121,7 @@ namespace WixSharp
         /// <summary>
         /// The documentation is unavailable on WiX
         /// </summary>
+        [Xml]
         public bool? GenericExecute;
 
         /// <summary>
