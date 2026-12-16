@@ -1557,7 +1557,7 @@ namespace WixSharp
                     var upgradeVersion = upgradeElement.AddElement("UpgradeVersion");
 
                     upgradeVersion.SetAttribute("Minimum", ExpandVersion(versions.Minimum))
-                                  .SetAttribute("Maximum", versions.Maximum)
+                                  .SetAttribute("Maximum", ExpandVersion(versions.Maximum))
                                   .SetAttribute("IncludeMinimum", versions.IncludeMinimum)
                                   .SetAttribute("IncludeMaximum", versions.IncludeMaximum)
                                   .SetAttribute("OnlyDetect", versions.OnlyDetect)
