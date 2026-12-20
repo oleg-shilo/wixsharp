@@ -848,6 +848,7 @@ namespace WixSharp
         /// <summary>
         /// Determines whether a Typelib version entry should be created with the other COM Interface registry keys. Default is 'yes'.
         /// </summary>
+        [Xml]
         public bool? Versioned;
 
         /// <summary>

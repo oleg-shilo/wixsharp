@@ -48,6 +48,28 @@ namespace WixSharp.Test
         }
 
         [Fact]
+        public void PreventDowngradingVersionsThisVersion()
+        {
+            var project = new Project("PreventDowngradingVersionsThisVersion",
+                new Dir(@"%ProgramFiles%\My Company\My Product",
+                    new File(this.GetType().Assembly.Location)))
+            {
+                Version = new Version("1.2.3"),
+                MajorUpgradeStrategy = new MajorUpgradeStrategy
+                {
+                    PreventDowngradingVersions = new VersionRange { Minimum = "%this%", Maximum = "%this%" }
+                }
+            };
+
+            var upgradeVersion = XDocument.Load(project.BuildWxs())
+                                          .Descendants()
+                                          .Single(e => e.HasLocalName("UpgradeVersion"));
+
+            Assert.Equal("1.2.3", upgradeVersion.Attribute("Minimum").Value);
+            Assert.Equal("1.2.3", upgradeVersion.Attribute("Maximum").Value);
+        }
+
+        [Fact]
         public void FindWixExtensionDll()
         {
             if ("APPVEYOR".GetEnvVar().IsEmpty())
